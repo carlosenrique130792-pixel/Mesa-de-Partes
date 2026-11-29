@@ -27,3 +27,11 @@ C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.pdb
 C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.genruntimeconfig.cache
 C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\ref\SistemaExpedientes.dll
 C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaE.E36E26F8.Up2Date
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.AssemblyInfoInputs.cache
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.AssemblyInfo.cs
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.csproj.CoreCompileInputs.cache
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.sourcelink.json
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\refint\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\Sistema de Mesa de Partes\obj\Debug\net10.0-windows\SistemaExpedientes.pdb

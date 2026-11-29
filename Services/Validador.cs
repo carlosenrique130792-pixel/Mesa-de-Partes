@@ -19,13 +19,22 @@ namespace SistemaExpedientes.Services
                 return "Por favor complete todos los campos.";
             }
 
-            // TODO 1: Validar que el DNI tenga exactamente 8 caracteres (usar dni.Length != 8)
-            dni.Length ! = 8;
+            //Validar que el DNI tenga exactamente 8 digitos
+            if (dni.Length! = 8)
+            {
+                return "El DNI debe terner 8 digitos.";
+            }
 
-            // TODO 2: Validar con un bucle 'for' que todos los caracteres del DNI sean números (usar char.IsDigit)
-            for 0 ; dni.Length > 0;
-
+            // Validar que cada digito sea del 0 al 9
+            for (int i = 0; i < dni.Length; int++)
+            {
+                if (!char.IsDigit(dni[i]))
+                {
+                    return "El DNI solo debe tener numeros."
+                }
+            }
             return "";
-        
+
+        }
     }
 }

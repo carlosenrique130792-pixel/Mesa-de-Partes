@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\python project\\project\\SistemaExpedientes.csproj": {}
+    "C:\\Users\\Carlos\\Desktop\\Sistema de Mesa de Partes\\SistemaExpedientes.csproj": {}
   },
   "projects": {
-    "c:\\python project\\project\\SistemaExpedientes.csproj": {
+    "C:\\Users\\Carlos\\Desktop\\Sistema de Mesa de Partes\\SistemaExpedientes.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\python project\\project\\SistemaExpedientes.csproj",
+        "projectUniqueName": "C:\\Users\\Carlos\\Desktop\\Sistema de Mesa de Partes\\SistemaExpedientes.csproj",
         "projectName": "SistemaExpedientes",
-        "projectPath": "c:\\python project\\project\\SistemaExpedientes.csproj",
+        "projectPath": "C:\\Users\\Carlos\\Desktop\\Sistema de Mesa de Partes\\SistemaExpedientes.csproj",
         "packagesPath": "C:\\Users\\Carlos\\.nuget\\packages\\",
-        "outputPath": "c:\\python project\\project\\obj\\",
+        "outputPath": "C:\\Users\\Carlos\\Desktop\\Sistema de Mesa de Partes\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
