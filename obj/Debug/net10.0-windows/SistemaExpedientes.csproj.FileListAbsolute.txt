@@ -1,0 +1,29 @@
+C:\python project\project\bin\Debug\net10.0-windows\SistemaExpedientes.exe
+c:\python project\project\bin\Debug\net10.0-windows\SistemaExpedientes.deps.json
+c:\python project\project\bin\Debug\net10.0-windows\SistemaExpedientes.runtimeconfig.json
+C:\python project\project\bin\Debug\net10.0-windows\SistemaExpedientes.dll
+C:\python project\project\bin\Debug\net10.0-windows\SistemaExpedientes.pdb
+C:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.GeneratedMSBuildEditorConfig.editorconfig
+C:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.AssemblyInfoInputs.cache
+C:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.AssemblyInfo.cs
+C:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.csproj.CoreCompileInputs.cache
+C:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.dll
+C:\python project\project\obj\Debug\net10.0-windows\refint\SistemaExpedientes.dll
+C:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.pdb
+c:\python project\project\obj\Debug\net10.0-windows\SistemaExpedientes.genruntimeconfig.cache
+c:\python project\project\obj\Debug\net10.0-windows\ref\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\project\bin\Debug\net10.0-windows\SistemaExpedientes.exe
+C:\Users\Carlos\Desktop\project\bin\Debug\net10.0-windows\SistemaExpedientes.deps.json
+C:\Users\Carlos\Desktop\project\bin\Debug\net10.0-windows\SistemaExpedientes.runtimeconfig.json
+C:\Users\Carlos\Desktop\project\bin\Debug\net10.0-windows\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\project\bin\Debug\net10.0-windows\SistemaExpedientes.pdb
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.AssemblyInfoInputs.cache
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.AssemblyInfo.cs
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.csproj.CoreCompileInputs.cache
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\refint\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.pdb
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaExpedientes.genruntimeconfig.cache
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\ref\SistemaExpedientes.dll
+C:\Users\Carlos\Desktop\project\obj\Debug\net10.0-windows\SistemaE.E36E26F8.Up2Date
