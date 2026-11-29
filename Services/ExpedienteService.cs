@@ -54,7 +54,7 @@ namespace SistemaExpedientes.Services
             archivo.Guardar(lista);
             return "";
         }
-        //Buscamos por codigo usando un bucle
+        //buscamos por codigo usando un bucle for
         public Expediente BuscarPorCodigo(string codigo)
         {
             for (int i = 0; i < lista.Count; i++)
@@ -66,6 +66,24 @@ namespace SistemaExpedientes.Services
             }
             return null;
         }
+        // implementamos doble for para ordena la lista por nombre completo a-z
+        public void OrdenarPorNombre()
+        {
+            for (int i = 0; i < lista.Count - 1; i++)
+            {
+                for (int j = 0; j < lista.Count - 1 - i; j++)
+                {
+                    if (string.Compare(lista[j].NombreCompleto, lista[j + 1].NombreCompleto, StringComparison.OrdinalIgnoreCase) > 0)
+                    {
+                        Expediente temp = lista[j];
+                        lista[j] = lista[j + 1];
+                        lista[j + 1] = temp;
+                    }
+                }
+            }
+        }
+    }
+}
 
 
 
