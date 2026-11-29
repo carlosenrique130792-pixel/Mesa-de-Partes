@@ -25,7 +25,7 @@ namespace SistemaExpedientes.Services
         private string GenerarCodigo()
         {
             // Construye un codigo de expediente para la fecha
-           
+
             int numero = lista.Count + 1;
             return "EXP-" + DateTime.Now.Year + "-" + numero.ToString("D4");
         }
@@ -50,21 +50,11 @@ namespace SistemaExpedientes.Services
 
             lista.Add(nuevo);
 
-            // TODO 4: Llamar aquí a archivo.Guardar(lista) para guardar en expedientes.json
-
+            // llamamos a guardar lista para guardar en el expediente json
+            archivo.Guardar(lista);
             return "";
         }
 
-        public Expediente BuscarPorCodigo(string codigo)
-        {
-            // TODO 5: Recorrer 'lista' con un bucle 'for' y devolver el expediente cuyo Codigo coincida
 
-            return null;
-        }
 
-        public void OrdenarPorNombre()
-        {
-            // TODO 6: Implementar el algoritmo Burbuja (doble for) para ordenar 'lista' por NombreCompleto (A-Z)
-        }
-    }
-}
+
