@@ -24,10 +24,10 @@ namespace SistemaExpedientes.Services
         // Método temporal para generar un código básico
         private string GenerarCodigo()
         {
-            // TODO 3: Cambiar este código temporal para generar el formato real EXP-AAAA-NNNN
-            // Ejemplo: "EXP-" + DateTime.Now.Year + "-" + siguiente.ToString("D4")
+            // Construye un codigo de expediente para la fecha
+           
             int numero = lista.Count + 1;
-            return "EXP-TEMP-" + numero;
+            return "EXP-" + DateTime.Now.Year + "-" + numero.ToString("D4");
         }
 
         // Registra un nuevo expediente si pasa las validaciones
