@@ -54,7 +54,18 @@ namespace SistemaExpedientes.Services
             archivo.Guardar(lista);
             return "";
         }
-
+        //Buscamos por codigo usando un bucle
+        public Expediente BuscarPorCodigo(string codigo)
+        {
+            for (int i = 0; i < lista.Count; i++)
+            {
+                if (lista[i].Codigo == codigo)
+                {
+                    return lista[i];
+                }
+            }
+            return null;
+        }
 
 
 
