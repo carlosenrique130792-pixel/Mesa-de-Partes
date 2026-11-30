@@ -1,4 +1,3 @@
-using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Windows.Forms;
 using SistemaExpedientes.Models;
@@ -23,6 +22,10 @@ namespace SistemaExpedientes.Forms
         private Button btnBuscar;
         private Button btnMostrarTodos;
         private Button btnOrdenar;
+        private Button btnResumen;
+        private Button btnEditar;
+        private Button btnEliminar;
+        private Button btnEstadisticas;
 
         // Tabla de resultados
         private DataGridView dgvExpedientes;
@@ -32,13 +35,18 @@ namespace SistemaExpedientes.Forms
             servicio = new ExpedienteService();
             InicializarComponentes();
             CargarTabla(servicio.ObtenerTodos());
+
+            if (servicio.ErrorCarga != null)
+            {
+                MessageBox.Show(servicio.ErrorCarga + " El archivo original se conservará y no se guardarán cambios.", "Error al cargar expedientes");
+            }
         }
 
         // Crea los controles básicos de la ventana
         private void InicializarComponentes()
         {
             this.Text = "Registro de Expedientes";
-            this.Size = new Size(850, 560);
+            this.ClientSize = new Size(1100, 700);
             this.StartPosition = FormStartPosition.CenterScreen;
 
             Label lblNombre = new Label { Text = "Nombre completo:", Location = new Point(20, 20), AutoSize = true };
@@ -75,18 +83,33 @@ namespace SistemaExpedientes.Forms
             btnMostrarTodos = new Button { Text = "Ver Todos", Location = new Point(410, 145), Size = new Size(95, 28) };
             btnMostrarTodos.Click += BtnMostrarTodos_Click;
 
-            btnOrdenar = new Button { Text = "Ordenar A-Z", Location = new Point(640, 145), Size = new Size(160, 28) };
+            btnOrdenar = new Button { Text = "Ordenar A-Z", Location = new Point(520, 145), Size = new Size(120, 28) };
             btnOrdenar.Click += BtnOrdenar_Click;
+
+            btnResumen = new Button { Text = "Resumen", Location = new Point(650, 145), Size = new Size(95, 28) };
+            btnResumen.Click += BtnResumen_Click;
+
+            btnEditar = new Button { Text = "Editar", Location = new Point(750, 145), Size = new Size(80, 28) };
+            btnEditar.Click += BtnEditar_Click;
+
+            btnEliminar = new Button { Text = "Eliminar", Location = new Point(835, 145), Size = new Size(85, 28) };
+            btnEliminar.Click += BtnEliminar_Click;
+
+            btnEstadisticas = new Button { Text = "Estadísticas", Location = new Point(925, 145), Size = new Size(120, 28) };
+            btnEstadisticas.Click += BtnEstadisticas_Click;
 
             dgvExpedientes = new DataGridView
             {
                 Location = new Point(20, 190),
-                Size = new Size(780, 300),
+                Size = new Size(1060, 480),
                 ReadOnly = true,
                 AllowUserToAddRows = false,
                 RowHeadersVisible = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                MultiSelect = false,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
             };
+            dgvExpedientes.CellClick += DgvExpedientes_CellClick;
 
             // Columnas de la tabla
             dgvExpedientes.Columns.Add("Codigo", "Código");
@@ -105,6 +128,7 @@ namespace SistemaExpedientes.Forms
                 lblAsunto, txtAsunto,
                 btnRegistrar, btnLimpiar,
                 lblBuscar, txtBuscar, btnBuscar, btnMostrarTodos, btnOrdenar,
+                btnResumen, btnEditar, btnEliminar, btnEstadisticas,
                 dgvExpedientes
             });
         }
@@ -140,19 +164,24 @@ namespace SistemaExpedientes.Forms
 
         private void BtnRegistrar_Click(object sender, EventArgs e)
         {
-            string error = servicio.Registrar(txtNombre.Text, txtDni.Text, cmbTipo.Text, txtAsunto.Text);
-
-            if (error != "")
+            try
             {
-                MessageBox.Show(error, "Error");
-                return;
+                string error = servicio.Registrar(txtNombre.Text, txtDni.Text, cmbTipo.Text, txtAsunto.Text);
+
+                if (error != "")
+                {
+                    MessageBox.Show(error, "Error");
+                    return;
+                }
+
+                CargarTabla(servicio.ObtenerTodos());
+                LimpiarCampos();
+                MessageBox.Show("Expediente registrado correctamente.", "Aviso");
             }
-
-            CargarTabla(servicio.ObtenerTodos());
-            // limpia los campos del formulario despues de registrar
-            LimpiarCampos();
-
-            MessageBox.Show("Expediente registrado correctamente.", "Aviso");
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException)
+            {
+                MessageBox.Show(ex.Message, "Error al guardar");
+            }
         }
 
         private void BtnLimpiar_Click(object sender, EventArgs e)
@@ -165,13 +194,19 @@ namespace SistemaExpedientes.Forms
             // busca el expediente por codigo y lo muestra en la tabla si existe
             Expediente encontrado = servicio.BuscarPorCodigo(txtBuscar.Text.Trim());
 
+            if (string.IsNullOrWhiteSpace(txtBuscar.Text))
+            {
+                MessageBox.Show("Ingrese el código del expediente que desea buscar.", "Búsqueda");
+                return;
+            }
+
             if (encontrado != null)
             {
                 CargarTabla(new List<Expediente> { encontrado });
             }
             else
             {
-                MessageBox.Show("Falta implementar la búsqueda por código.", "Pendiente");
+                MessageBox.Show("No se encontró un expediente con ese código.", "Búsqueda");
             }
         }
 
@@ -183,10 +218,139 @@ namespace SistemaExpedientes.Forms
          
         private void BtnOrdenar_Click(object sender, EventArgs e)
         {
-            // ordena los expedientes alfabeticamente por nombre y actualiza la tabla
+            // Ordena los expedientes alfabéticamente por nombre y actualiza la tabla.
             servicio.OrdenarPorNombre();
             CargarTabla(servicio.ObtenerTodos());
+        }
 
+        private string ObtenerCodigoSeleccionado()
+        {
+            if (dgvExpedientes.SelectedRows.Count > 0)
+            {
+                return dgvExpedientes.SelectedRows[0].Cells[0].Value?.ToString() ?? "";
+            }
+
+            return txtBuscar.Text.Trim();
+        }
+
+        // Al seleccionar una fila, carga sus datos para facilitar la edición.
+        private void DgvExpedientes_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            DataGridViewRow fila = dgvExpedientes.Rows[e.RowIndex];
+            txtBuscar.Text = fila.Cells[0].Value?.ToString() ?? "";
+            txtNombre.Text = fila.Cells[1].Value?.ToString() ?? "";
+            txtDni.Text = fila.Cells[2].Value?.ToString() ?? "";
+            cmbTipo.SelectedItem = fila.Cells[3].Value?.ToString();
+            txtAsunto.Text = fila.Cells[4].Value?.ToString() ?? "";
+        }
+
+        private void BtnResumen_Click(object sender, EventArgs e)
+        {
+            servicio.ObtenerArreglosParalelos(out string[] codigos, out string[] nombres);
+            string resumen = "Total de expedientes: " + codigos.Length;
+
+            if (codigos.Length > 0)
+            {
+                resumen += "\n\nÚltimos registros:";
+                int inicio = Math.Max(0, codigos.Length - 5);
+                for (int i = inicio; i < codigos.Length; i++)
+                {
+                    resumen += "\n" + codigos[i] + " - " + nombres[i];
+                }
+            }
+
+            MessageBox.Show(resumen, "Resumen de expedientes");
+        }
+
+        private void BtnEditar_Click(object sender, EventArgs e)
+        {
+            string codigo = ObtenerCodigoSeleccionado();
+            if (string.IsNullOrWhiteSpace(codigo))
+            {
+                MessageBox.Show("Seleccione un expediente o ingrese su código.", "Editar expediente");
+                return;
+            }
+
+            try
+            {
+                string error = servicio.Modificar(codigo, txtNombre.Text, txtDni.Text, cmbTipo.Text, txtAsunto.Text);
+                if (error != "")
+                {
+                    MessageBox.Show(error, "No se pudo editar");
+                    return;
+                }
+
+                CargarTabla(servicio.ObtenerTodos());
+                MessageBox.Show("Expediente actualizado correctamente.", "Editar expediente");
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException)
+            {
+                MessageBox.Show(ex.Message, "Error al guardar");
+            }
+        }
+
+        private void BtnEliminar_Click(object sender, EventArgs e)
+        {
+            string codigo = ObtenerCodigoSeleccionado();
+            if (string.IsNullOrWhiteSpace(codigo))
+            {
+                MessageBox.Show("Seleccione un expediente o ingrese su código.", "Eliminar expediente");
+                return;
+            }
+
+            Expediente encontrado = servicio.BuscarPorCodigo(codigo);
+            if (encontrado == null)
+            {
+                MessageBox.Show("No se encontró un expediente con ese código.", "Eliminar expediente");
+                return;
+            }
+
+            DialogResult respuesta = MessageBox.Show(
+                "¿Está seguro de eliminar el expediente " + encontrado.Codigo + "?",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (respuesta != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                servicio.Eliminar(codigo);
+                CargarTabla(servicio.ObtenerTodos());
+                txtBuscar.Clear();
+                LimpiarCampos();
+                MessageBox.Show("Expediente eliminado correctamente.", "Eliminar expediente");
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException)
+            {
+                MessageBox.Show(ex.Message, "Error al guardar");
+            }
+        }
+
+        private void BtnEstadisticas_Click(object sender, EventArgs e)
+        {
+            int[,] estadisticas = servicio.ObtenerEstadisticas();
+            string[] estados = { "Registrado", "En proceso", "Atendido", "Rechazado" };
+            string texto = "Tipo de documento | " + string.Join(" | ", estados);
+
+            for (int fila = 0; fila < Validador.Tipos.Length; fila++)
+            {
+                texto += "\n" + Validador.Tipos[fila];
+                for (int columna = 0; columna < estados.Length; columna++)
+                {
+                    texto += " | " + estadisticas[fila, columna];
+                }
+            }
+
+            MessageBox.Show(texto, "Estadísticas");
         }
     }
 }
