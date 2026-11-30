@@ -189,6 +189,7 @@ namespace SistemaExpedientes.Forms
             LimpiarCampos();
         }
 
+        
         private void BtnBuscar_Click(object sender, EventArgs e)
         {
             // busca el expediente por codigo y lo muestra en la tabla si existe
@@ -209,6 +210,7 @@ namespace SistemaExpedientes.Forms
                 MessageBox.Show("No se encontró un expediente con ese código.", "Búsqueda");
             }
         }
+
 
         private void BtnMostrarTodos_Click(object sender, EventArgs e)
         {
