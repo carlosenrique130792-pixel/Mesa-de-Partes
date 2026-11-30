@@ -7,34 +7,50 @@ namespace SistemaExpedientes.Services
 
         public string Validar(string nombre, string dni, string tipo, string asunto)
         {
-            // Quitamos espacios sobrantes al inicio y al final
-            nombre = nombre.Trim();
-            dni = dni.Trim();
-            tipo = tipo.Trim();
-            asunto = asunto.Trim();
+            Validar(nombre, dni, tipo, asunto, out string mensajeError);
+            return mensajeError;
+        }
 
-            // Verificamos que no haya campos vacíos
+        // Valida los campos y devuelve el mensaje mediante un parámetro out.
+        public bool Validar(string nombre, string dni, string tipo, string asunto, out string mensajeError)
+        {
+            nombre = NormalizarTexto(nombre);
+            dni = dni.Trim();
+            tipo = NormalizarTexto(tipo);
+            asunto = NormalizarTexto(asunto);
+            mensajeError = "";
+
             if (nombre == "" || dni == "" || tipo == "" || asunto == "")
             {
-                return "Por favor complete todos los campos.";
+                mensajeError = "Por favor complete todos los campos.";
+                return false;
             }
 
-            //Validar que el DNI tenga exactamente 8 digitos
-            if (dni.Length!= 8)
+            // El DNI debe contener exactamente ocho dígitos.
+            if (dni.Length != 8)
             {
-                return "El DNI debe tener 8 digitos.";
+                mensajeError = "El DNI debe tener 8 dígitos.";
+                return false;
             }
 
-            // Validar que cada digito sea del 0 al 9
             for (int i = 0; i < dni.Length; i++)
             {
                 if (!char.IsDigit(dni[i]))
                 {
-                    return "El DNI solo debe tener numeros.";
+                    mensajeError = "El DNI solo debe tener números.";
+                    return false;
                 }
             }
-            return "";
 
+            return true;
+        }
+
+        // Limpia espacios repetidos y saltos de línea en los textos ingresados.
+        private string NormalizarTexto(string texto)
+        {
+            texto = texto.Trim().Replace("\r", " ").Replace("\n", " ").Replace("\t", " ");
+            string[] palabras = texto.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return string.Join(" ", palabras);
         }
     }
 }
