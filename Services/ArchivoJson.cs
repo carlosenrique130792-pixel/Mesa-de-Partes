@@ -30,9 +30,9 @@ namespace SistemaExpedientes.Services
                 WriteIndented = true
             };
 
-            string texto.Json = JsonSerializer.Serialize(lista, opciones);
+            string textoJson = JsonSerializer.Serialize(lista, opciones);
             File.WriteAllText(ruta, textoJson);
-          
+
         }
     }
 }

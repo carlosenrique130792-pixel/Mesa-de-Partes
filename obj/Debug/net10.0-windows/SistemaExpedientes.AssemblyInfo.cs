@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SistemaExpedientes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a01c8a069a41f8d96ea44028fa454292b6e7d53")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbd5bb9fe8eb51dcf1ba082ed1fc8c418af10105")]
 [assembly: System.Reflection.AssemblyProductAttribute("SistemaExpedientes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SistemaExpedientes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

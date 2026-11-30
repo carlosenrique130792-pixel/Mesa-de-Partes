@@ -20,17 +20,17 @@ namespace SistemaExpedientes.Services
             }
 
             //Validar que el DNI tenga exactamente 8 digitos
-            if (dni.Length! = 8)
+            if (dni.Length!= 8)
             {
-                return "El DNI debe terner 8 digitos.";
+                return "El DNI debe tener 8 digitos.";
             }
 
             // Validar que cada digito sea del 0 al 9
-            for (int i = 0; i < dni.Length; int++)
+            for (int i = 0; i < dni.Length; i++)
             {
                 if (!char.IsDigit(dni[i]))
                 {
-                    return "El DNI solo debe tener numeros."
+                    return "El DNI solo debe tener numeros.";
                 }
             }
             return "";

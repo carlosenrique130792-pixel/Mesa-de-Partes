@@ -1,3 +1,4 @@
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Windows.Forms;
 using SistemaExpedientes.Models;
@@ -179,11 +180,13 @@ namespace SistemaExpedientes.Forms
             txtBuscar.Clear();
             CargarTabla(servicio.ObtenerTodos());
         }
-
+         
         private void BtnOrdenar_Click(object sender, EventArgs e)
         {
-            // TODO 6: Llamar a servicio.OrdenarPorNombre() y luego actualizar la tabla con CargarTabla(...)
-            MessageBox.Show("Falta implementar el ordenamiento de personas.", "Pendiente");
+            // ordena los expedientes alfabeticamente por nombre y actualiza la tabla
+            servicio.OrdenarPorNombre();
+            CargarTabla(servicio.ObtenerTodos());
+
         }
     }
 }
