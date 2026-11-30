@@ -148,8 +148,8 @@ namespace SistemaExpedientes.Forms
             }
 
             CargarTabla(servicio.ObtenerTodos());
-
-            // TODO 2: Llamar aquí a LimpiarCampos() para limpiar automáticamente al registrar
+            // limpia los campos del formulario despues de registrar
+            LimpiarCampos();
 
             MessageBox.Show("Expediente registrado correctamente.", "Aviso");
         }
