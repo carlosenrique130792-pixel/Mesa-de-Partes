@@ -10,13 +10,12 @@ namespace SistemaExpedientes.Services
 
         public List<Expediente> Cargar()
         {
-            // TODO 4: Si el archivo existe, leerlo con File.ReadAllText(ruta)
-            // y convertirlo con JsonSerializer.Deserialize<List<Expediente>>
+            // si el archivo existe devuelve una lista vacia
             if (!File.Exists(ruta))
             {
                 return new List<Expediente>();
             }
-
+            // si el archivo existe lee los datos guardados y los carga en la lista
             string json = File.ReadAllText(ruta);
             List<Expediente> expedientes = JsonSerializer.Deserialize<List<Expediente>>(json);
 
