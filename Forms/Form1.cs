@@ -160,20 +160,31 @@ namespace SistemaExpedientes.Forms
             LimpiarCampos();
         }
 
+        
         private void BtnBuscar_Click(object sender, EventArgs e)
         {
-            // busca el expediente por codigo y lo muestra en la tabla si existe
-            Expediente encontrado = servicio.BuscarPorCodigo(txtBuscar.Text.Trim());
-
+            string codigo = txtBuscar.Text.Trim();
+        
+            if (string.IsNullOrWhiteSpace(codigo))
+            {
+                MessageBox.Show("Ingrese un código de expediente.", "Aviso");
+                return;
+            }
+        
+            Expediente? encontrado = servicio.BuscarRecursivo(codigo);
+        
             if (encontrado != null)
             {
                 CargarTabla(new List<Expediente> { encontrado });
             }
             else
             {
-                MessageBox.Show("Falta implementar la búsqueda por código.", "Pendiente");
+                CargarTabla(new List<Expediente>());
+        
+                MessageBox.Show("No se encontró el expediente.", "Búsqueda");
             }
         }
+
 
         private void BtnMostrarTodos_Click(object sender, EventArgs e)
         {
