@@ -161,8 +161,17 @@ namespace SistemaExpedientes.Forms
 
         private void BtnBuscar_Click(object sender, EventArgs e)
         {
-            // TODO 5: Llamar a servicio.BuscarPorCodigo(txtBuscar.Text) y mostrar el resultado en la tabla
-            MessageBox.Show("Falta implementar la búsqueda por código.", "Pendiente");
+            // busca el expediente por codigo y lo muestra en la tabla si existe
+            Expediente encontrado = servicio.BuscarPorCodigo(txtBuscar.Text.Trim());
+
+            if (encontrado != null)
+            {
+                CargarTabla(new List<Expediente> { encontrado });
+            }
+            else
+            {
+                MessageBox.Show("Falta implementar la búsqueda por código.", "Pendiente");
+            }
         }
 
         private void BtnMostrarTodos_Click(object sender, EventArgs e)
