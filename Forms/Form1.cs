@@ -192,7 +192,7 @@ namespace SistemaExpedientes.Forms
         private void BtnBuscar_Click(object sender, EventArgs e)
         {
             // busca el expediente por codigo y lo muestra en la tabla si existe
-            Expediente encontrado = servicio.BuscarPorCodigo(txtBuscar.Text.Trim());
+            Expediente encontrado = servicio.BuscarPorCodigoRecursivo(txtBuscar.Text.Trim());
 
             if (string.IsNullOrWhiteSpace(txtBuscar.Text))
             {
