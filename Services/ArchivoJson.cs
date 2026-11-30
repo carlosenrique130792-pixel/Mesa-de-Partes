@@ -1,3 +1,4 @@
+using System.Text.Json;
 using SistemaExpedientes.Models;
 
 namespace SistemaExpedientes.Services
@@ -9,20 +10,16 @@ namespace SistemaExpedientes.Services
 
         public List<Expediente> Cargar()
         {
-            // TODO 4: Si el archivo existe, leerlo con File.ReadAllText(ruta)
-            // y convertirlo con JsonSerializer.Deserialize<List<Expediente>>
+            // si los archivos existen lee los datos y los carga en la lista
             if (!File.Exists(ruta))
             {
                 return new List<Expediente>();
             }
 
+            string json = File.ReadAllText(ruta);
+            List<Expediente> expedientes = JsonSerializer.Deserialize<List<Expediente>>(json);
+
             return new List<Expediente>();
         }
 
-        public void Guardar(List<Expediente> lista)
-        {
-            // TODO 4: Convertir 'lista' a texto JSON con JsonSerializer.Serialize(lista, opciones)
-            // y guardarlo en disco con File.WriteAllText(ruta, textoJson)
-        }
-    }
-}
+       
