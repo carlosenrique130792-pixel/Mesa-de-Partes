@@ -66,6 +66,26 @@ namespace SistemaExpedientes.Services
             }
             return null;
         }
+
+        
+    public Expediente? BuscarRecursivo(string codigo, int indice = 0)
+    {
+        // Caso base: final de la lista.
+        if (indice >= lista.Count)
+        {
+            return null;
+        }
+    
+        // Caso base: expediente encontrado.
+        if (lista[indice].Codigo == codigo)
+        {
+            return lista[indice];
+        }
+    
+        // Llamada recursiva.
+        return BuscarRecursivo(codigo, indice + 1);
+    }
+
         // implementamos doble for para ordena la lista por nombre completo a-z
         public void OrdenarPorNombre()
         {
